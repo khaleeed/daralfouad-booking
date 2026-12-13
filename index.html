@@ -163,6 +163,29 @@ footer .note{border-top:1px solid #24395c;margin-top:28px;padding-top:16px;font-
 .panel .ft{font-size:12px;color:var(--muted);text-align:center;padding:7px;border-top:1px solid var(--line)}
 .panel .ft a{color:var(--pri);font-weight:600}
 
+.ov{position:fixed;inset:0;z-index:3000;background:rgba(15,31,58,.55);backdrop-filter:blur(4px);display:grid;place-items:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+.md{position:relative;background:#fff;border-radius:22px;width:100%;max-width:440px;padding:28px;box-shadow:0 30px 70px rgba(15,31,58,.35);transform:translateY(14px) scale(.98);transition:transform .25s}
+.ov.on .md{transform:none}
+.md h3{margin:10px 0 4px;font-size:22px}
+.md label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 6px}
+.md select,.md input{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;background:#fff;color:var(--ink)}
+.md input{letter-spacing:4px;text-align:center;font-size:18px}
+.mx{position:absolute;top:14px;inset-inline-end:14px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:15px}
+.mic{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--pri),var(--pri2));display:grid;place-items:center;font-size:26px}
+.msub{color:var(--muted);margin:0;font-size:14.5px}
+.dpInfo{margin-top:10px;background:var(--soft);color:var(--pri);border-radius:11px;padding:10px 12px;font-size:13.5px;font-weight:600}
+.dpGo{width:100%;justify-content:center;margin-top:18px}
+.dpGo[disabled]{opacity:.6;cursor:wait}
+.dpErr{color:var(--red);font-size:13.5px;font-weight:600;margin-top:10px;min-height:18px;text-align:center}
+.dpDone{display:none;text-align:center;padding-top:6px}
+.dpDone.on{display:block}
+.ring{width:84px;height:84px;margin:8px auto 4px}
+.ring svg{width:100%;height:100%}
+.ring circle{fill:none;stroke:var(--ok);stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151;animation:draw .6s ease forwards}
+.ring path{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .4s .5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.dpDone .btn{margin-top:16px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:2000;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 14px 30px rgba(15,31,58,.3);opacity:0;pointer-events:none;transition:all .25s;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:980px){
@@ -196,6 +219,7 @@ footer .note{border-top:1px solid #24395c;margin-top:28px;padding-top:16px;font-
     <a href="#faq" data-i="nFaq">FAQ</a>
   </div>
   <div class="navr">
+    <button class="lang" id="docBtn" data-i="docPortal">Doctor portal</button>
     <button class="lang" id="langBtn">العربية</button>
     <button class="btn book" data-open data-i="bookNow">Book now</button>
   </div>
@@ -276,10 +300,34 @@ footer .note{border-top:1px solid #24395c;margin-top:28px;padding-top:16px;font-
   <div class="cols">
     <div><h4 data-i="brand">Dar Al Fouad</h4><p data-i="fAbout">Online outpatient booking with automatic confirmations and reminders.</p></div>
     <div><h4 data-i="fBranches">Branches</h4><div id="fbList"></div></div>
-    <div><h4 data-i="fLinks">Quick links</h4><a href="#doctors" data-i="nDocs">Doctors</a><br><a href="#how" data-i="nHow">How it works</a><br><a href="#faq" data-i="nFaq">FAQ</a><br><a href="#" data-open data-i="bookNow">Book now</a></div>
+    <div><h4 data-i="fLinks">Quick links</h4><a href="#doctors" data-i="nDocs">Doctors</a><br><a href="#how" data-i="nHow">How it works</a><br><a href="#faq" data-i="nFaq">FAQ</a><br><a href="#" data-open data-i="bookNow">Book now</a><br><a href="#" id="docLink" data-i="docPortal">Doctor portal</a></div>
   </div>
   <div class="note" data-i="note">Concept booking demo, not an official Dar Al Fouad Hospital website. Doctors and schedules shown are sample data.</div>
 </div></footer>
+
+<!-- doctor portal -->
+<div class="ov" id="docOv" role="dialog" aria-modal="true">
+  <div class="md">
+    <button class="mx" id="docClose" aria-label="Close">✕</button>
+    <div class="mic">🩺</div>
+    <h3 data-i="dpTitle">Start your clinic</h3>
+    <p class="msub" data-i="dpSub">Your booked patients get an email right away telling them you've started seeing patients.</p>
+    <div id="dpForm">
+      <label data-i="lBranch">Branch</label><select id="dpBranch"></select>
+      <label data-i="dpDoctor">Doctor</label><select id="dpDoc"></select>
+      <div class="dpInfo" id="dpInfo"></div>
+      <label data-i="dpPin">Clinic PIN</label><input id="dpPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••">
+      <button class="btn lg dpGo" id="dpGo">▶ <span data-i="dpStart">Start clinic and notify patients</span></button>
+      <div class="dpErr" id="dpErr"></div>
+    </div>
+    <div id="dpDone" class="dpDone">
+      <div class="ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg></div>
+      <h3 id="dpDoneH"></h3>
+      <p class="msub" data-i="dpDoneP">Patients booked with you today are being notified by email now. It can take up to a minute.</p>
+      <button class="btn ghost" id="dpAgain" data-i="dpAgain">Start another clinic</button>
+    </div>
+  </div>
+</div>
 
 <!-- Zapier chatbot: official pop-up embed (works only from an https website whose domain Zapier allows) -->
 <script async type='module' src='https://interfaces.zapier.com/assets/web-components/zapier-interfaces/zapier-interfaces.esm.js'></script>
@@ -298,7 +346,7 @@ const DAYS = [{k:"Sat",en:"Saturday",ar:"السبت"},{k:"Sun",en:"Sunday",ar:"�
 const COLORS = ["#0b5f8a","#0e8a9c","#5b4fc4","#c2410c","#0f8a5f","#b4236b","#334155"];
 
 const T = {
- en:{liveTxt:"Online booking open 24/7",emTop:"Emergency",brand:"Dar Al Fouad",brandSub:"Outpatient Clinics",nSpec:"Specialties",nDocs:"Doctors",nHow:"How it works",nFaq:"FAQ",bookNow:"Book now",
+ en:{docPortal:"Doctor portal",dpTitle:"Start your clinic",dpSub:"Your booked patients get an email right away telling them you've started seeing patients.",dpDoctor:"Doctor",dpPin:"Clinic PIN",dpStart:"Start clinic and notify patients",dpDoneP:"Patients booked with you today are being notified by email now. It can take up to a minute.",dpAgain:"Start another clinic",dpNoPin:"Please enter the clinic PIN.",dpWrongPin:"Wrong PIN. Please try again.",dpFail:"Couldn't reach the server. Check your connection and try again.",dpDoneH:d=>`${d}: clinic started`,dpInfoTxt:(days,f,t)=>`Clinic days: ${days} · ${f} – ${t}`,liveTxt:"Online booking open 24/7",emTop:"Emergency",brand:"Dar Al Fouad",brandSub:"Outpatient Clinics",nSpec:"Specialties",nDocs:"Doctors",nHow:"How it works",nFaq:"FAQ",bookNow:"Book now",
   pill:"Book in under 2 minutes, in Arabic or English",h1a:"Your clinic visit,",h1b:"booked in one chat.",lead:"Choose your branch, specialty, day and doctor. Get an instant email confirmation, a reminder before your visit, and an alert the moment your doctor starts seeing patients.",
   start:"Start booking",find:"Find a doctor",tBr:"Branches",tSp:"Specialties",tDr:"Doctors",tOpen:"Doctors in clinic today",assistant:"Booking Assistant",online:"Online now",
   lBranch:"Branch",lSpec:"Specialty",lDay:"Day",lName:"Doctor name",phName:"e.g. Mohamed Yasser",search:"Search",anyB:"All branches",anyS:"All specialties",anyD:"Any day",
@@ -311,8 +359,8 @@ const T = {
   results:n=>`${n} doctor${n==1?"":"s"} found`,none:"No doctors match. Try another day or branch.",openNow:"Clinic open now",openToday:"Clinic today",nextOn:d=>`Next clinic: ${d}`,book:"Book with this doctor",
   hint:(d,b,s)=>`In the chat choose: ${b} → ${s} → ${d}`,today:"Today",closedFri:"Friday: outpatient clinics closed",
   faq:[["Do I need an account?","No. You only need your name and email address."],["Can I book in Arabic?","Yes. Choose Arabic or English at the start and the assistant continues in that language."],["How is my appointment time decided?","Each patient gets a 20-minute slot in the order of booking, starting from the doctor's clinic start time."],["What if I can't attend?","Reply to your reminder email so the slot can go to another patient."],["Is the chat for emergencies?","No. For emergencies call 123 or go to the nearest emergency department."]],
-  demo:[["b","مرحباً بك في مساعد حجز دار الفؤاد\nWelcome to the Dar Al Fouad booking assistant\n1) العربية  2) English"],["u","2"],["b","How can I help you today?\n1) Book an appointment\n2) Emergency case"],["u","1"],["b","Choose the medical specialty:\n1) Dermatology  2) Cardiology\n3) Orthopaedics  4) Paediatrics …"],["u","4"],["b","Choose your doctor:\n1) Dr. Mahmoud Adel from 10:00 AM to 12:00 PM"],["u","1"],["b","✅ Your booking is confirmed. A confirmation email is on its way."]]},
- ar:{liveTxt:"الحجز الإلكتروني متاح على مدار الساعة",emTop:"الطوارئ",brand:"دار الفؤاد",brandSub:"العيادات الخارجية",nSpec:"التخصصات",nDocs:"الأطباء",nHow:"طريقة الحجز",nFaq:"الأسئلة الشائعة",bookNow:"احجز الآن",
+  demo:[["b","مرحباً بك في مساعد حجز دار الفؤاد\nWelcome to the Dar Al Fouad booking assistant\n1️⃣ العربية  2️⃣ English"],["u","2"],["b","How can I help you today?\n1) Book an appointment\n2) Emergency case"],["u","1"],["b","Choose the medical specialty:\n1) Dermatology  2) Cardiology\n3) Orthopaedics  4) Paediatrics …"],["u","4"],["b","Choose your doctor:\n1) Dr. Mahmoud Adel from 10:00 AM to 12:00 PM"],["u","1"],["b","✅ Your booking is confirmed. A confirmation email is on its way."]]},
+ ar:{docPortal:"بوابة الطبيب",dpTitle:"ابدأ عيادتك",dpSub:"سيصل لمرضاك المحجوزين بريد إلكتروني فوراً بأنك بدأت الكشف.",dpDoctor:"الطبيب",dpPin:"الرقم السري للعيادة",dpStart:"ابدأ العيادة وأبلغ المرضى",dpDoneP:"جارٍ إبلاغ المرضى المحجوزين معك اليوم بالبريد الإلكتروني. قد يستغرق ذلك دقيقة.",dpAgain:"بدء عيادة أخرى",dpNoPin:"من فضلك أدخل الرقم السري للعيادة.",dpWrongPin:"الرقم السري غير صحيح، حاول مرة أخرى.",dpFail:"تعذّر الاتصال بالخادم. تأكد من الإنترنت وحاول مرة أخرى.",dpDoneH:d=>`${d}: بدأت العيادة`,dpInfoTxt:(days,f,t)=>`أيام العيادة: ${days} · ${f} – ${t}`,liveTxt:"الحجز الإلكتروني متاح على مدار الساعة",emTop:"الطوارئ",brand:"دار الفؤاد",brandSub:"العيادات الخارجية",nSpec:"التخصصات",nDocs:"الأطباء",nHow:"طريقة الحجز",nFaq:"الأسئلة الشائعة",bookNow:"احجز الآن",
   pill:"احجز في أقل من دقيقتين بالعربية أو الإنجليزية",h1a:"موعد عيادتك",h1b:"في محادثة واحدة.",lead:"اختر الفرع والتخصص واليوم والطبيب، وسيصلك تأكيد فوري بالبريد الإلكتروني، وتذكير قبل موعدك، وتنبيه بمجرد أن يبدأ طبيبك الكشف.",
   start:"ابدأ الحجز",find:"ابحث عن طبيب",tBr:"فروع",tSp:"تخصصات",tDr:"طبيب",tOpen:"أطباء في العيادة اليوم",assistant:"مساعد الحجز",online:"متصل الآن",
   lBranch:"الفرع",lSpec:"التخصص",lDay:"اليوم",lName:"اسم الطبيب",phName:"مثال: Mohamed Yasser",search:"بحث",anyB:"كل الفروع",anyS:"كل التخصصات",anyD:"أي يوم",
@@ -325,7 +373,7 @@ const T = {
   results:n=>`تم العثور على ${n} طبيب`,none:"لا يوجد أطباء مطابقون. جرّب يوماً أو فرعاً آخر.",openNow:"العيادة مفتوحة الآن",openToday:"عيادة اليوم",nextOn:d=>`العيادة القادمة: ${d}`,book:"احجز مع هذا الطبيب",
   hint:(d,b,s)=>`في المحادثة اختر: ${b} ← ${s} ← ${d}`,today:"اليوم",closedFri:"الجمعة: العيادات الخارجية مغلقة",
   faq:[["هل أحتاج إلى حساب؟","لا، تحتاج فقط إلى اسمك وبريدك الإلكتروني."],["هل يمكنني الحجز بالعربية؟","نعم، اختر العربية أو الإنجليزية في البداية ويستمر المساعد بنفس اللغة."],["كيف يُحدد موعد دوري؟","كل مريض يحصل على 20 دقيقة حسب ترتيب الحجز بدءاً من بداية عيادة الطبيب."],["ماذا لو لم أستطع الحضور؟","رد على بريد التذكير ليُتاح الموعد لمريض آخر."],["هل المحادثة للحالات الطارئة؟","لا، في الطوارئ اتصل بـ 123 أو توجه لأقرب قسم طوارئ."]],
-  demo:[["b","مرحباً بك في مساعد حجز دار الفؤاد\nWelcome to the Dar Al Fouad booking assistant\n1) العربية  2) English"],["u","1"],["b","كيف يمكنني مساعدتك اليوم؟\n1) حجز موعد\n2) حالة طارئة"],["u","1"],["b","اختر التخصص:\n1) الجلدية  2) القلب\n3) العظام  4) الأطفال …"],["u","4"],["b","اختر الطبيب:\n1) Dr. Mahmoud Adel from 10:00 AM to 12:00 PM"],["u","1"],["b","✅ تم تأكيد الحجز وسيصلك بريد التأكيد."]]}
+  demo:[["b","مرحباً بك في مساعد حجز دار الفؤاد\nWelcome to the Dar Al Fouad booking assistant\n1️⃣ العربية  2️⃣ English"],["u","1"],["b","كيف يمكنني مساعدتك اليوم؟\n1️⃣ حجز موعد\n2️⃣ حالة طارئة"],["u","1"],["b","اختر التخصص:\n1️⃣ الجلدية  2️⃣ القلب\n3️⃣ العظام  4️⃣ الأطفال …"],["u","4"],["b","اختر الطبيب:\n1️⃣ Dr. Mahmoud Adel from 10:00 AM to 12:00 PM"],["u","1"],["b","✅ تم تأكيد الحجز وسيصلك بريد التأكيد."]]}
 };
 
 let lang = "ar", quick = "all", shown = 9;
@@ -409,7 +457,7 @@ function applyLang(){
   $$("[data-i]").forEach(el=>{const v=T[lang][el.dataset.i]; if(typeof v==="string") el.textContent=v;});
   $$("[data-ph]").forEach(el=>el.placeholder=T[lang][el.dataset.ph]);
   $("#langBtn").textContent = lang==="ar"?"English":"العربية";
-  fillSelects(); renderSpecs(); renderDocs(); renderFaq(); renderTop(); runDemo();
+  fillSelects(); renderSpecs(); renderDocs(); renderFaq(); renderTop(); runDemo(); if(document.getElementById("dpBranch")) dpFill();
 }
 $("#langBtn").onclick=()=>{lang = lang==="en"?"ar":"en"; try{localStorage.setItem("daf_lang",lang)}catch(e){} applyLang();};
 
@@ -445,6 +493,46 @@ function openChat(hint){
   else toast(lang==="ar" ? "المحادثة لم تُحمّل بعد. استخدم زر المحادثة في أسفل الصفحة." : "The chat is still loading. Use the chat button at the bottom of the page.");
 }
 document.addEventListener("click",e=>{const o=e.target.closest("[data-open]"); if(o){e.preventDefault();openChat();}});
+
+// doctor portal: posts to Zapier, which marks the clinic as started and emails booked patients
+const START_CLINIC_HOOK = "https://hooks.zapier.com/hooks/catch/29821503/Qgt5wFBRS9soEmbm/";
+const DEMO_PIN = "2026"; // must match CLINIC_PIN in the Zapier workflow
+const dpOv=$("#docOv");
+function dpFill(){
+  const keepB=$("#dpBranch").value;
+  $("#dpBranch").innerHTML=BRANCHES.map(b=>`<option value="${b.k}">${lbl(b.k,"b")}</option>`).join("");
+  if(keepB) $("#dpBranch").value=keepB;
+  dpDocs();
+}
+function dpDocs(){
+  const keep=$("#dpDoc").value, b=$("#dpBranch").value;
+  const list=DOCS.filter(d=>d.b===b);
+  $("#dpDoc").innerHTML=list.map(d=>`<option value="${d.n}">${d.n} · ${lbl(d.s,"s")}</option>`).join("");
+  if(list.some(d=>d.n===keep)) $("#dpDoc").value=keep;
+  dpInfo();
+}
+function dpInfo(){
+  const d=DOCS.find(x=>x.n===$("#dpDoc").value); if(!d) return;
+  const days=d.d.split(",").map(s=>dayName(s.trim())).join(lang==="ar"?"، ":", ");
+  $("#dpInfo").innerHTML=t("dpInfoTxt")(days,`<bdi dir="ltr">${d.f}</bdi>`,`<bdi dir="ltr">${d.t}</bdi>`);
+}
+function dpOpen(e){ if(e) e.preventDefault(); dpFill(); $("#dpForm").style.display=""; $("#dpDone").classList.remove("on"); $("#dpErr").textContent=""; $("#dpPin").value=""; dpOv.classList.add("on"); setTimeout(()=>$("#dpPin").focus(),200); }
+function dpClose(){ dpOv.classList.remove("on"); }
+$("#docBtn").onclick=dpOpen; $("#docLink").onclick=dpOpen; $("#docClose").onclick=dpClose; $("#dpAgain").onclick=()=>dpOpen();
+dpOv.addEventListener("click",e=>{ if(e.target===dpOv) dpClose(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") dpClose(); });
+$("#dpBranch").onchange=dpDocs; $("#dpDoc").onchange=dpInfo;
+$("#dpGo").onclick=async()=>{
+  const doctor=$("#dpDoc").value, pin=$("#dpPin").value.trim();
+  if(!pin){ $("#dpErr").textContent=t("dpNoPin"); return; }
+  if(pin!==DEMO_PIN){ $("#dpErr").textContent=t("dpWrongPin"); return; }
+  $("#dpErr").textContent=""; $("#dpGo").disabled=true;
+  try{
+    await fetch(START_CLINIC_HOOK,{method:"POST",mode:"no-cors",body:new URLSearchParams({doctor,pin,source:"booking-page"})});
+    $("#dpForm").style.display="none"; $("#dpDoneH").textContent=t("dpDoneH")(doctor); $("#dpDone").classList.add("on");
+  }catch(err){ $("#dpErr").textContent=t("dpFail"); }
+  finally{ $("#dpGo").disabled=false; }
+};
 
 // finder events
 $("#fGo").onclick=()=>{shown=9;renderSpecs();renderDocs();$("#doctors").scrollIntoView({behavior:"smooth"});};
