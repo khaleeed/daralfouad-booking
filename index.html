@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دار الفؤاد – حجز العيادات الخارجية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1f3a;--muted:#5d6879;--bg:#f5f8fc;--card:#fff;--line:#e2e8f0;--pri:#0b5f8a;--pri2:#0e8a9c;--soft:#e8f3f8;--ok:#0f8a5f;--okSoft:#e4f6ee;--red:#c0262d;--redSoft:#fdecec;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+[dir=rtl] body{font-family:Cairo,Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+
+/* top bar */
+.topbar{background:var(--ink);color:#cfd8e6;font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:36px;gap:12px}
+.topbar b{color:#fff}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;margin-inline-end:6px;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .2s}
+nav.scrolled{box-shadow:0 6px 20px rgba(15,31,58,.07)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px;letter-spacing:-.2px}
+.logo .mk{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--pri),var(--pri2));display:grid;place-items:center;color:#fff}
+.logo small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}
+.links{display:flex;gap:26px;font-weight:500;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--pri)}
+.navr{display:flex;align-items:center;gap:10px}
+.lang{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:11px 18px;font-weight:700;background:var(--pri);color:#fff;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(11,95,138,.25)}
+.btn.ghost{background:#fff;color:var(--pri);border:1px solid #cfe2ec}
+.btn.red{background:var(--red)}
+.btn.lg{padding:15px 24px;font-size:16px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:64px 0 56px;background:radial-gradient(1200px 500px at 85% -10%,#d6ecf5 0,transparent 60%),radial-gradient(800px 400px at -10% 110%,#dff4f0 0,transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600;color:var(--pri)}
+h1{font-size:50px;line-height:1.08;margin:18px 0 16px;letter-spacing:-1.2px}
+[dir=rtl] h1{letter-spacing:0;line-height:1.3}
+h1 .grad{background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:560px;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.trust{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+.trust div{font-size:14px;color:var(--muted)}
+.trust b{display:block;font-size:24px;color:var(--ink)}
+
+/* chat demo */
+.demo{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px rgba(15,31,58,.12);overflow:hidden;transform:perspective(1200px) rotateY(-4deg);transition:transform .4s}
+[dir=rtl] .demo{transform:perspective(1200px) rotateY(4deg)}
+.demo:hover{transform:none}
+.demo .hd{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}
+.demo .av{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.demo .hd small{display:block;opacity:.85;font-size:12px}
+.demo .bd{height:360px;padding:16px;overflow:hidden;display:flex;flex-direction:column;gap:8px;background:#f8fafc}
+.m{max-width:85%;padding:10px 13px;border-radius:14px;font-size:14px;animation:pop .3s ease both;white-space:pre-line}
+.m.b{background:#fff;border:1px solid var(--line);align-self:flex-start;border-end-start-radius:4px}
+.m.u{background:var(--pri);color:#fff;align-self:flex-end;border-end-end-radius:4px}
+.typing{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9aa6b8;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* finder bar */
+.finder{margin-top:-28px;position:relative;z-index:5}
+.fbar{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(15,31,58,.08);padding:16px;display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr auto;gap:12px;align-items:end}
+.fbar label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 6px 2px}
+.fbar select,.fbar input{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;background:#fff;color:var(--ink)}
+.fbar select:focus,.fbar input:focus{outline:2px solid #bfe0ee;border-color:var(--pri)}
+
+section{padding:70px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px;flex-wrap:wrap}
+h2{font-size:34px;margin:0;letter-spacing:-.6px}
+[dir=rtl] h2{letter-spacing:0}
+.sub{color:var(--muted);margin:6px 0 0}
+.tag{font-size:13px;font-weight:700;color:var(--pri2);text-transform:uppercase;letter-spacing:1px}
+
+/* specialties */
+.specs{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.spec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 10px;text-align:center;transition:all .2s;cursor:pointer}
+.spec:hover,.spec.on{border-color:var(--pri);box-shadow:0 10px 24px rgba(11,95,138,.12);transform:translateY(-3px)}
+.spec .ic{font-size:28px}
+.spec b{display:block;margin-top:8px;font-size:14.5px}
+.spec small{color:var(--muted);font-size:12.5px}
+
+/* doctors */
+.today{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;color:var(--muted)}
+.tbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px;transition:all .2s;animation:pop .35s ease both}
+.doc:hover{box-shadow:0 14px 30px rgba(15,31,58,.08);transform:translateY(-2px)}
+.dtop{display:flex;gap:12px;align-items:center}
+.ava{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none}
+.dtop b{display:block;font-size:16px}
+.dtop small{color:var(--muted)}
+.meta{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;width:max-content}
+.badge.open{background:var(--okSoft);color:var(--ok)}
+.badge.next{background:var(--soft);color:var(--pri)}
+.badge.live{background:#fff4e5;color:#b45309}
+.doc .btn{justify-content:center;margin-top:auto}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--r)}
+.more{text-align:center;margin-top:20px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.st{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
+.st::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:11px;background:var(--soft);color:var(--pri);display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.st h3{margin:0 0 6px;font-size:17px}
+.st p{margin:0;color:var(--muted);font-size:14.5px}
+
+.band{background:linear-gradient(135deg,var(--ink),#163a63);color:#fff;border-radius:24px;padding:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.band h3{margin:10px 0 6px}
+.band p{margin:0;color:#c9d6e8;font-size:14.5px}
+.band .ic{width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:22px}
+
+/* faq */
+.faq{max-width:820px}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.q button{width:100%;text-align:start;background:none;border:0;padding:18px 20px;font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:12px;color:var(--ink)}
+.q button span{transition:transform .2s;color:var(--pri)}
+.q.open button span{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--muted);padding:0 20px}
+.q.open .a{max-height:200px;padding-bottom:18px}
+
+.emer{background:var(--redSoft);border:1px solid #f4c4c6;border-radius:20px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.emer h3{margin:0;color:var(--red);font-size:20px}
+.emer p{margin:4px 0 0;color:#6b2b2e}
+
+footer{background:var(--ink);color:#aebbd0;padding:44px 0 26px;margin-top:40px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;margin:0 0 10px}
+footer a:hover{color:#fff}
+footer .note{border-top:1px solid #24395c;margin-top:28px;padding-top:16px;font-size:12.5px;color:#8696b0}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+/* chat widget */
+.fab{position:fixed;inset-inline-end:22px;bottom:22px;z-index:100;width:64px;height:64px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-size:28px;box-shadow:0 14px 30px rgba(11,95,138,.35);display:grid;place-items:center;transition:transform .2s}
+.fab:hover{transform:scale(1.06)}
+.fab .nb{position:absolute;top:-2px;inset-inline-end:-2px;background:var(--red);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 6px;border:2px solid #fff}
+.bubble{position:fixed;inset-inline-end:96px;bottom:34px;z-index:99;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;box-shadow:0 10px 24px rgba(15,31,58,.12);animation:pop .4s ease both}
+.panel{position:fixed;inset-inline-end:22px;bottom:98px;z-index:101;width:400px;height:620px;max-height:calc(100vh - 120px);background:#fff;border-radius:20px;box-shadow:0 30px 70px rgba(15,31,58,.3);overflow:hidden;display:flex;flex-direction:column;transform:translateY(20px) scale(.97);opacity:0;pointer-events:none;transition:all .25s ease}
+.panel.open{transform:none;opacity:1;pointer-events:auto}
+.panel .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}
+.panel .hd small{display:block;font-size:12px;opacity:.85}
+.panel .x{background:rgba(255,255,255,.18);border:0;color:#fff;width:32px;height:32px;border-radius:10px;font-size:18px}
+.hintbar{background:var(--soft);color:var(--pri);font-size:13px;padding:9px 14px;display:none}
+.hintbar.on{display:block}
+.panel iframe{flex:1;border:0;width:100%}
+.panel .ft{font-size:12px;color:var(--muted);text-align:center;padding:7px;border-top:1px solid var(--line)}
+.panel .ft a{color:var(--pri);font-weight:600}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:2000;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 14px 30px rgba(15,31,58,.3);opacity:0;pointer-events:none;transition:all .25s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}.demo{transform:none!important}
+  .fbar{grid-template-columns:1fr 1fr}.fbar .go{grid-column:1/-1}
+  .specs{grid-template-columns:repeat(4,1fr)}.docs{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}.band{grid-template-columns:1fr}.links{display:none}
+  footer .cols{grid-template-columns:1fr}h1{font-size:38px}
+}
+@media (max-width:600px){
+  .specs{grid-template-columns:repeat(2,1fr)}.docs,.steps,.fbar{grid-template-columns:1fr}
+  .panel{inset:0;width:100%;height:100%;max-height:none;border-radius:0}
+  .bubble{display:none}.topbar .hide{display:none}.navr .btn.book{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <div><span class="dot"></span><span data-i="liveTxt">Online booking open 24/7</span> · <b id="todayTxt"></b></div>
+  <div class="hide"><span data-i="emTop">Emergency</span>: <b>123</b></div>
+</div></div>
+
+<nav id="nav"><div class="wrap">
+  <a href="#" class="logo"><div class="mk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+    <div><span data-i="brand">Dar Al Fouad</span><small data-i="brandSub">Outpatient Clinics</small></div></a>
+  <div class="links">
+    <a href="#specialties" data-i="nSpec">Specialties</a>
+    <a href="#doctors" data-i="nDocs">Doctors</a>
+    <a href="#how" data-i="nHow">How it works</a>
+    <a href="#faq" data-i="nFaq">FAQ</a>
+  </div>
+  <div class="navr">
+    <button class="lang" id="langBtn">العربية</button>
+    <button class="btn book" data-open data-i="bookNow">Book now</button>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="rv">
+    <span class="pill">⚡ <span data-i="pill">Book in under 2 minutes, in Arabic or English</span></span>
+    <h1><span data-i="h1a">Your clinic visit,</span> <span class="grad" data-i="h1b">booked in one chat.</span></h1>
+    <p class="lead" data-i="lead">Choose your branch, specialty, day and doctor. Get an instant email confirmation, a reminder before your visit, and an alert the moment your doctor starts seeing patients.</p>
+    <div class="cta">
+      <button class="btn lg" data-open>💬 <span data-i="start">Start booking</span></button>
+      <a class="btn lg ghost" href="#doctors" data-i="find">Find a doctor</a>
+    </div>
+    <div class="trust">
+      <div><b>4</b><span data-i="tBr">Branches</span></div>
+      <div><b>7</b><span data-i="tSp">Specialties</span></div>
+      <div><b id="docCount">56</b><span data-i="tDr">Doctors</span></div>
+      <div><b id="openCount">0</b><span data-i="tOpen">Clinics open today</span></div>
+    </div>
+  </div>
+  <div class="demo rv">
+    <div class="hd"><div class="av">🩺</div><div><b data-i="assistant">Booking Assistant</b><small><span class="dot"></span><span data-i="online">Online now</span></small></div></div>
+    <div class="bd" id="demoBody"></div>
+  </div>
+</div></header>
+
+<div class="wrap finder rv">
+  <div class="fbar">
+    <div><label data-i="lBranch">Branch</label><select id="fBranch"></select></div>
+    <div><label data-i="lSpec">Specialty</label><select id="fSpec"></select></div>
+    <div><label data-i="lDay">Day</label><select id="fDay"></select></div>
+    <div><label data-i="lName">Doctor name</label><input id="fName" data-ph="phName" placeholder="e.g. Mohamed Yasser"></div>
+    <button class="btn go" id="fGo" style="height:46px">🔍 <span data-i="search">Search</span></button>
+  </div>
+</div>
+
+<section id="specialties"><div class="wrap">
+  <div class="sh rv"><div><div class="tag" data-i="tagSpec">Specialties</div><h2 data-i="hSpec">Choose a specialty</h2><p class="sub" data-i="sSpec">Tap a specialty to see its doctors.</p></div></div>
+  <div class="specs rv" id="specs"></div>
+</div></section>
+
+<section id="doctors" style="padding-top:20px"><div class="wrap">
+  <div class="sh rv">
+    <div><div class="tag" data-i="tagDocs">Our doctors</div><h2 data-i="hDocs">Find your doctor</h2><p class="sub" id="resTxt"></p></div>
+    <div class="today"><button class="tbtn on" data-q="all" data-i="qAll">All</button><button class="tbtn" data-q="today" data-i="qToday">Open today</button></div>
+  </div>
+  <div class="docs" id="docs"></div>
+  <div class="more"><button class="btn ghost" id="moreBtn" data-i="more">Show more doctors</button></div>
+</div></section>
+
+<section id="how" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="sh rv"><div><div class="tag" data-i="tagHow">How it works</div><h2 data-i="hHow">Four steps. No phone queue.</h2></div></div>
+  <div class="steps">
+    <div class="st rv"><h3 data-i="s1">Pick your language</h3><p data-i="s1p">Arabic or English. The assistant keeps your choice for the whole conversation.</p></div>
+    <div class="st rv"><h3 data-i="s2">Branch and specialty</h3><p data-i="s2p">Choose from a numbered list. Press 0 at any time to go back.</p></div>
+    <div class="st rv"><h3 data-i="s3">Day and doctor</h3><p data-i="s3p">You only see the doctors who work that day, with their clinic hours.</p></div>
+    <div class="st rv"><h3 data-i="s4">Confirm</h3><p data-i="s4p">Check the summary and confirm. Your queue time is assigned automatically.</p></div>
+  </div>
+  <div class="band rv" style="margin-top:28px">
+    <div><div class="ic">📩</div><h3 data-i="b1">Instant confirmation</h3><p data-i="b1p">Doctor, branch, date, expected time and queue number in your inbox.</p></div>
+    <div><div class="ic">⏰</div><h3 data-i="b2">Reminder 24 hours before</h3><p data-i="b2p">Sent only if your booking is still active, so you can plan your trip.</p></div>
+    <div><div class="ic">🩺</div><h3 data-i="b3">"Your doctor has started"</h3><p data-i="b3p">An alert when the clinic opens, so you spend less time in the waiting room.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sh rv"><div><div class="tag" data-i="tagFaq">FAQ</div><h2 data-i="hFaq">Common questions</h2></div></div>
+  <div class="faq rv" id="faqList"></div>
+</div></section>
+
+<div class="wrap rv"><div class="emer">
+  <div><h3 data-i="emH">Is this an emergency?</h3><p data-i="emP">For chest pain, difficulty breathing, heavy bleeding, fainting or stroke signs, don't use the chat. Call 123 now.</p></div>
+  <a class="btn red lg" href="tel:123">📞 <span data-i="call">Call 123</span></a>
+</div></div>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h4 data-i="brand">Dar Al Fouad</h4><p data-i="fAbout">Online outpatient booking with automatic confirmations and reminders.</p></div>
+    <div><h4 data-i="fBranches">Branches</h4><div id="fbList"></div></div>
+    <div><h4 data-i="fLinks">Quick links</h4><a href="#doctors" data-i="nDocs">Doctors</a><br><a href="#how" data-i="nHow">How it works</a><br><a href="#faq" data-i="nFaq">FAQ</a><br><a href="#" data-open data-i="bookNow">Book now</a></div>
+  </div>
+  <div class="note" data-i="note">Concept booking demo, not an official Dar Al Fouad Hospital website. Doctors and schedules shown are sample data.</div>
+</div></footer>
+
+<!-- Zapier chatbot: official pop-up embed (works only from an https website whose domain Zapier allows) -->
+<script async type='module' src='https://interfaces.zapier.com/assets/web-components/zapier-interfaces/zapier-interfaces.esm.js'></script>
+<zapier-interfaces-chatbot-embed is-popup='true' chatbot-id='cmxm7iz6p001g1048etgd2i3d'></zapier-interfaces-chatbot-embed>
+<div class="toast" id="toast"></div>
+
+<script>
+const CHAT_URL = "https://interfaces.zapier.com/embed/chatbot/cmxm7iz6p001g1048etgd2i3d";
+const DOCS = [{"n": "Dr. Mohamed Yasser", "s": "Dermatology", "b": "6th of October", "d": "Sat, Mon, Wed", "f": "10:00 AM", "t": "12:00 PM"}, {"n": "Dr. Youssef Nabil", "s": "Dermatology", "b": "6th of October", "d": "Sun, Tue, Thu", "f": "4:00 PM", "t": "6:00 PM"}, {"n": "Dr. Amr Anwar", "s": "Cardiology", "b": "6th of October", "d": "Sun, Tue, Thu", "f": "2:00 PM", "t": "4:00 PM"}, {"n": "Dr. Rania Gamal", "s": "Cardiology", "b": "6th of October", "d": "Sat, Mon, Wed", "f": "8:00 PM", "t": "10:00 PM"}, {"n": "Dr. Yasmine Rashad", "s": "Orthopaedics", "b": "6th of October", "d": "Sat, Mon, Wed", "f": "6:00 PM", "t": "8:00 PM"}, {"n": "Dr. Reem Fathy", "s": "Orthopaedics", "b": "6th of October", "d": "Sun, Tue, Thu", "f": "12:00 PM", "t": "2:00 PM"}, {"n": "Dr. Mahmoud Adel", "s": "Paediatrics", "b": "6th of October", "d": "Sun, Tue, Thu", "f": "10:00 AM", "t": "12:00 PM"}, {"n": "Dr. Hany Hassan", "s": "Paediatrics", "b": "6th of October", "d": "Sat, Mon, Wed", "f": "4:00 PM", "t": "6:00 PM"}, {"n": "Dr. Walid Shawky", "s": "ENT", "b": "6th of October", "d": "Sat, Mon, Wed", "f": "2:00 PM", "t": "4:00 PM"}, {"n": "Dr. Nourhan Yasser", "s": "ENT", "b": "6th of October", "d": "Sun, Tue, Thu", "f": "8:00 PM", "t": "10:00 PM"}, {"n": "Dr. Aya Hamdy", "s": "Internal Medicine", "b": "6th of October", "d": "Sun, Tue, Thu", "f": "6:00 PM", "t": "8:00 PM"}, {"n": "Dr. Hala Anwar", "s": "Internal Medicine", "b": "6th of October", "d": "Sat, Mon, Wed", "f": "12:00 PM", "t": "2:00 PM"}, {"n": "Dr. Omar Zaki", "s": "Ophthalmology", "b": "6th of October", "d": "Sat, Mon, Wed", "f": "10:00 AM", "t": "12:00 PM"}, {"n": "Dr. Sherif Rashad", "s": "Ophthalmology", "b": "6th of October", "d": "Sun, Tue, Thu", "f": "4:00 PM", "t": "6:00 PM"}, {"n": "Dr. Rania Saad", "s": "Dermatology", "b": "Nasr City", "d": "Sat, Mon, Wed", "f": "12:00 PM", "t": "2:00 PM"}, {"n": "Dr. Yasmine Badawy", "s": "Dermatology", "b": "Nasr City", "d": "Sun, Tue, Thu", "f": "6:00 PM", "t": "8:00 PM"}, {"n": "Dr. Reem Ragab", "s": "Cardiology", "b": "Nasr City", "d": "Sun, Tue, Thu", "f": "4:00 PM", "t": "6:00 PM"}, {"n": "Dr. Mahmoud Sabry", "s": "Cardiology", "b": "Nasr City", "d": "Sat, Mon, Wed", "f": "10:00 AM", "t": "12:00 PM"}, {"n": "Dr. Hany Soliman", "s": "Orthopaedics", "b": "Nasr City", "d": "Sat, Mon, Wed", "f": "8:00 PM", "t": "10:00 PM"}, {"n": "Dr. Walid Samir", "s": "Orthopaedics", "b": "Nasr City", "d": "Sun, Tue, Thu", "f": "2:00 PM", "t": "4:00 PM"}, {"n": "Dr. Nourhan Mansour", "s": "Paediatrics", "b": "Nasr City", "d": "Sun, Tue, Thu", "f": "12:00 PM", "t": "2:00 PM"}, {"n": "Dr. Aya Lotfy", "s": "Paediatrics", "b": "Nasr City", "d": "Sat, Mon, Wed", "f": "6:00 PM", "t": "8:00 PM"}, {"n": "Dr. Hala Abdelrahman", "s": "ENT", "b": "Nasr City", "d": "Sat, Mon, Wed", "f": "4:00 PM", "t": "6:00 PM"}, {"n": "Dr. Omar Saad", "s": "ENT", "b": "Nasr City", "d": "Sun, Tue, Thu", "f": "10:00 AM", "t": "12:00 PM"}, {"n": "Dr. Sherif Morsy", "s": "Internal Medicine", "b": "Nasr City", "d": "Sun, Tue, Thu", "f": "8:00 PM", "t": "10:00 PM"}, {"n": "Dr. Mona Ragab", "s": "Internal Medicine", "b": "Nasr City", "d": "Sat, Mon, Wed", "f": "2:00 PM", "t": "4:00 PM"}, {"n": "Dr. Heba Tawfik", "s": "Ophthalmology", "b": "Nasr City", "d": "Sat, Mon, Wed", "f": "12:00 PM", "t": "2:00 PM"}, {"n": "Dr. Sara Soliman", "s": "Ophthalmology", "b": "Nasr City", "d": "Sun, Tue, Thu", "f": "6:00 PM", "t": "8:00 PM"}, {"n": "Dr. Mahmoud Yasser", "s": "Dermatology", "b": "New Cairo", "d": "Sat, Mon, Wed", "f": "2:00 PM", "t": "4:00 PM"}, {"n": "Dr. Hany Nabil", "s": "Dermatology", "b": "New Cairo", "d": "Sun, Tue, Thu", "f": "8:00 PM", "t": "10:00 PM"}, {"n": "Dr. Walid Anwar", "s": "Cardiology", "b": "New Cairo", "d": "Sun, Tue, Thu", "f": "6:00 PM", "t": "8:00 PM"}, {"n": "Dr. Nourhan Gamal", "s": "Cardiology", "b": "New Cairo", "d": "Sat, Mon, Wed", "f": "12:00 PM", "t": "2:00 PM"}, {"n": "Dr. Aya Rashad", "s": "Orthopaedics", "b": "New Cairo", "d": "Sat, Mon, Wed", "f": "10:00 AM", "t": "12:00 PM"}, {"n": "Dr. Hala Fathy", "s": "Orthopaedics", "b": "New Cairo", "d": "Sun, Tue, Thu", "f": "4:00 PM", "t": "6:00 PM"}, {"n": "Dr. Omar Adel", "s": "Paediatrics", "b": "New Cairo", "d": "Sun, Tue, Thu", "f": "2:00 PM", "t": "4:00 PM"}, {"n": "Dr. Sherif Hassan", "s": "Paediatrics", "b": "New Cairo", "d": "Sat, Mon, Wed", "f": "8:00 PM", "t": "10:00 PM"}, {"n": "Dr. Mona Shawky", "s": "ENT", "b": "New Cairo", "d": "Sat, Mon, Wed", "f": "6:00 PM", "t": "8:00 PM"}, {"n": "Dr. Heba Yasser", "s": "ENT", "b": "New Cairo", "d": "Sun, Tue, Thu", "f": "12:00 PM", "t": "2:00 PM"}, {"n": "Dr. Sara Hamdy", "s": "Internal Medicine", "b": "New Cairo", "d": "Sun, Tue, Thu", "f": "10:00 AM", "t": "12:00 PM"}, {"n": "Dr. Ahmed Anwar", "s": "Internal Medicine", "b": "New Cairo", "d": "Sat, Mon, Wed", "f": "4:00 PM", "t": "6:00 PM"}, {"n": "Dr. Karim Zaki", "s": "Ophthalmology", "b": "New Cairo", "d": "Sat, Mon, Wed", "f": "2:00 PM", "t": "4:00 PM"}, {"n": "Dr. Khaled Rashad", "s": "Ophthalmology", "b": "New Cairo", "d": "Sun, Tue, Thu", "f": "8:00 PM", "t": "10:00 PM"}, {"n": "Dr. Nourhan Saad", "s": "Dermatology", "b": "Sheikh Zayed", "d": "Sat, Mon, Wed", "f": "4:00 PM", "t": "6:00 PM"}, {"n": "Dr. Aya Badawy", "s": "Dermatology", "b": "Sheikh Zayed", "d": "Sun, Tue, Thu", "f": "10:00 AM", "t": "12:00 PM"}, {"n": "Dr. Hala Ragab", "s": "Cardiology", "b": "Sheikh Zayed", "d": "Sun, Tue, Thu", "f": "8:00 PM", "t": "10:00 PM"}, {"n": "Dr. Omar Sabry", "s": "Cardiology", "b": "Sheikh Zayed", "d": "Sat, Mon, Wed", "f": "2:00 PM", "t": "4:00 PM"}, {"n": "Dr. Sherif Soliman", "s": "Orthopaedics", "b": "Sheikh Zayed", "d": "Sat, Mon, Wed", "f": "12:00 PM", "t": "2:00 PM"}, {"n": "Dr. Mona Samir", "s": "Orthopaedics", "b": "Sheikh Zayed", "d": "Sun, Tue, Thu", "f": "6:00 PM", "t": "8:00 PM"}, {"n": "Dr. Heba Mansour", "s": "Paediatrics", "b": "Sheikh Zayed", "d": "Sun, Tue, Thu", "f": "4:00 PM", "t": "6:00 PM"}, {"n": "Dr. Sara Lotfy", "s": "Paediatrics", "b": "Sheikh Zayed", "d": "Sat, Mon, Wed", "f": "10:00 AM", "t": "12:00 PM"}, {"n": "Dr. Ahmed Abdelrahman", "s": "ENT", "b": "Sheikh Zayed", "d": "Sat, Mon, Wed", "f": "8:00 PM", "t": "10:00 PM"}, {"n": "Dr. Karim Saad", "s": "ENT", "b": "Sheikh Zayed", "d": "Sun, Tue, Thu", "f": "2:00 PM", "t": "4:00 PM"}, {"n": "Dr. Khaled Morsy", "s": "Internal Medicine", "b": "Sheikh Zayed", "d": "Sun, Tue, Thu", "f": "12:00 PM", "t": "2:00 PM"}, {"n": "Dr. Dina Ragab", "s": "Internal Medicine", "b": "Sheikh Zayed", "d": "Sat, Mon, Wed", "f": "6:00 PM", "t": "8:00 PM"}, {"n": "Dr. Mariam Tawfik", "s": "Ophthalmology", "b": "Sheikh Zayed", "d": "Sat, Mon, Wed", "f": "4:00 PM", "t": "6:00 PM"}, {"n": "Dr. Laila Soliman", "s": "Ophthalmology", "b": "Sheikh Zayed", "d": "Sun, Tue, Thu", "f": "10:00 AM", "t": "12:00 PM"}];
+
+const SPECS = [
+ {k:"Dermatology",ar:"الجلدية",ic:"🧴"},{k:"Cardiology",ar:"القلب",ic:"❤️"},{k:"Orthopaedics",ar:"العظام",ic:"🦴"},
+ {k:"Paediatrics",ar:"الأطفال",ic:"🧸"},{k:"ENT",ar:"الأنف والأذن والحنجرة",ic:"👂"},{k:"Internal Medicine",ar:"الباطنة",ic:"🩺"},{k:"Ophthalmology",ar:"العيون",ic:"👁️"}];
+const BRANCHES = [{k:"6th of October",ar:"6 أكتوبر"},{k:"Nasr City",ar:"مدينة نصر"},{k:"New Cairo",ar:"القاهرة الجديدة"},{k:"Sheikh Zayed",ar:"الشيخ زايد"}];
+const DAYS = [{k:"Sat",en:"Saturday",ar:"السبت"},{k:"Sun",en:"Sunday",ar:"الأحد"},{k:"Mon",en:"Monday",ar:"الاثنين"},{k:"Tue",en:"Tuesday",ar:"الثلاثاء"},{k:"Wed",en:"Wednesday",ar:"الأربعاء"},{k:"Thu",en:"Thursday",ar:"الخميس"}];
+const COLORS = ["#0b5f8a","#0e8a9c","#5b4fc4","#c2410c","#0f8a5f","#b4236b","#334155"];
+
+const T = {
+ en:{liveTxt:"Online booking open 24/7",emTop:"Emergency",brand:"Dar Al Fouad",brandSub:"Outpatient Clinics",nSpec:"Specialties",nDocs:"Doctors",nHow:"How it works",nFaq:"FAQ",bookNow:"Book now",
+  pill:"Book in under 2 minutes, in Arabic or English",h1a:"Your clinic visit,",h1b:"booked in one chat.",lead:"Choose your branch, specialty, day and doctor. Get an instant email confirmation, a reminder before your visit, and an alert the moment your doctor starts seeing patients.",
+  start:"Start booking",find:"Find a doctor",tBr:"Branches",tSp:"Specialties",tDr:"Doctors",tOpen:"Doctors in clinic today",assistant:"Booking Assistant",online:"Online now",
+  lBranch:"Branch",lSpec:"Specialty",lDay:"Day",lName:"Doctor name",phName:"e.g. Mohamed Yasser",search:"Search",anyB:"All branches",anyS:"All specialties",anyD:"Any day",
+  tagSpec:"Specialties",hSpec:"Choose a specialty",sSpec:"Tap a specialty to see its doctors.",tagDocs:"Our doctors",hDocs:"Find your doctor",qAll:"All",qToday:"Open today",more:"Show more doctors",
+  tagHow:"How it works",hHow:"Four steps. No phone queue.",s1:"Pick your language",s1p:"Arabic or English. The assistant keeps your choice for the whole conversation.",s2:"Branch and specialty",s2p:"Choose from a numbered list. Press 0 at any time to go back.",s3:"Day and doctor",s3p:"You only see the doctors who work that day, with their clinic hours.",s4:"Confirm",s4p:"Check the summary and confirm. Your queue time is assigned automatically.",
+  b1:"Instant confirmation",b1p:"Doctor, branch, date, expected time and queue number in your inbox.",b2:"Reminder 24 hours before",b2p:"Sent only if your booking is still active, so you can plan your trip.",b3:"\"Your doctor has started\"",b3p:"An alert when the clinic opens, so you spend less time in the waiting room.",
+  tagFaq:"FAQ",hFaq:"Common questions",emH:"Is this an emergency?",emP:"For chest pain, difficulty breathing, heavy bleeding, fainting or stroke signs, don't use the chat. Call 123 now.",call:"Call 123",
+  fAbout:"Online outpatient booking with automatic confirmations and reminders.",fBranches:"Branches",fLinks:"Quick links",note:"Concept booking demo, not an official Dar Al Fouad Hospital website. Doctors and schedules shown are sample data.",
+  bubble:"👋 Need an appointment? Chat with us",trouble:"Chat not loading?",newTab:"Open it in a new tab",
+  results:n=>`${n} doctor${n==1?"":"s"} found`,none:"No doctors match. Try another day or branch.",openNow:"Clinic open now",openToday:"Clinic today",nextOn:d=>`Next clinic: ${d}`,book:"Book with this doctor",
+  hint:(d,b,s)=>`In the chat choose: ${b} → ${s} → ${d}`,today:"Today",closedFri:"Friday: outpatient clinics closed",
+  faq:[["Do I need an account?","No. You only need your name and email address."],["Can I book in Arabic?","Yes. Choose Arabic or English at the start and the assistant continues in that language."],["How is my appointment time decided?","Each patient gets a 20-minute slot in the order of booking, starting from the doctor's clinic start time."],["What if I can't attend?","Reply to your reminder email so the slot can go to another patient."],["Is the chat for emergencies?","No. For emergencies call 123 or go to the nearest emergency department."]],
+  demo:[["b","مرحباً بك في مساعد حجز دار الفؤاد\nWelcome to the Dar Al Fouad booking assistant\n1) العربية  2) English"],["u","2"],["b","How can I help you today?\n1) Book an appointment\n2) Emergency case"],["u","1"],["b","Choose the medical specialty:\n1) Dermatology  2) Cardiology\n3) Orthopaedics  4) Paediatrics …"],["u","4"],["b","Choose your doctor:\n1) Dr. Mahmoud Adel from 10:00 AM to 12:00 PM"],["u","1"],["b","✅ Your booking is confirmed. A confirmation email is on its way."]]},
+ ar:{liveTxt:"الحجز الإلكتروني متاح على مدار الساعة",emTop:"الطوارئ",brand:"دار الفؤاد",brandSub:"العيادات الخارجية",nSpec:"التخصصات",nDocs:"الأطباء",nHow:"طريقة الحجز",nFaq:"الأسئلة الشائعة",bookNow:"احجز الآن",
+  pill:"احجز في أقل من دقيقتين بالعربية أو الإنجليزية",h1a:"موعد عيادتك",h1b:"في محادثة واحدة.",lead:"اختر الفرع والتخصص واليوم والطبيب، وسيصلك تأكيد فوري بالبريد الإلكتروني، وتذكير قبل موعدك، وتنبيه بمجرد أن يبدأ طبيبك الكشف.",
+  start:"ابدأ الحجز",find:"ابحث عن طبيب",tBr:"فروع",tSp:"تخصصات",tDr:"طبيب",tOpen:"أطباء في العيادة اليوم",assistant:"مساعد الحجز",online:"متصل الآن",
+  lBranch:"الفرع",lSpec:"التخصص",lDay:"اليوم",lName:"اسم الطبيب",phName:"مثال: Mohamed Yasser",search:"بحث",anyB:"كل الفروع",anyS:"كل التخصصات",anyD:"أي يوم",
+  tagSpec:"التخصصات",hSpec:"اختر التخصص",sSpec:"اضغط على التخصص لعرض أطبائه.",tagDocs:"أطباؤنا",hDocs:"ابحث عن طبيبك",qAll:"الكل",qToday:"مفتوح اليوم",more:"عرض المزيد من الأطباء",
+  tagHow:"طريقة الحجز",hHow:"أربع خطوات بدون انتظار على الهاتف.",s1:"اختر اللغة",s1p:"العربية أو الإنجليزية، ويستمر المساعد باللغة التي اخترتها حتى النهاية.",s2:"الفرع والتخصص",s2p:"اختر من قائمة مرقمة، واضغط 0 في أي وقت للرجوع.",s3:"اليوم والطبيب",s3p:"تظهر لك فقط أسماء الأطباء المتاحين في هذا اليوم مع مواعيد العيادة.",s4:"التأكيد",s4p:"راجع ملخص الحجز وأكّده، ويُحدد موعد دورك تلقائياً.",
+  b1:"تأكيد فوري",b1p:"الطبيب والفرع والتاريخ والوقت المتوقع ورقم الدور في بريدك.",b2:"تذكير قبل الموعد بـ 24 ساعة",b2p:"يُرسل فقط إذا كان الحجز ما زال قائماً، لتخطط لمشوارك.",b3:"\"بدأ طبيبك الكشف\"",b3p:"تنبيه عند بدء العيادة لتقضي وقتاً أقل في الانتظار.",
+  tagFaq:"الأسئلة الشائعة",hFaq:"أسئلة متكررة",emH:"هل هذه حالة طارئة؟",emP:"في حالات ألم الصدر أو صعوبة التنفس أو النزيف الشديد أو الإغماء أو علامات الجلطة لا تستخدم المحادثة، واتصل بـ 123 فوراً.",call:"اتصل بـ 123",
+  fAbout:"حجز إلكتروني للعيادات الخارجية مع تأكيد وتذكير تلقائي.",fBranches:"الفروع",fLinks:"روابط سريعة",note:"نموذج تجريبي لنظام الحجز، وليس الموقع الرسمي لمستشفى دار الفؤاد. الأطباء والمواعيد المعروضة بيانات تجريبية.",
+  bubble:"👋 تحتاج موعد؟ تحدث معنا",trouble:"المحادثة لا تظهر؟",newTab:"افتحها في نافذة جديدة",
+  results:n=>`تم العثور على ${n} طبيب`,none:"لا يوجد أطباء مطابقون. جرّب يوماً أو فرعاً آخر.",openNow:"العيادة مفتوحة الآن",openToday:"عيادة اليوم",nextOn:d=>`العيادة القادمة: ${d}`,book:"احجز مع هذا الطبيب",
+  hint:(d,b,s)=>`في المحادثة اختر: ${b} ← ${s} ← ${d}`,today:"اليوم",closedFri:"الجمعة: العيادات الخارجية مغلقة",
+  faq:[["هل أحتاج إلى حساب؟","لا، تحتاج فقط إلى اسمك وبريدك الإلكتروني."],["هل يمكنني الحجز بالعربية؟","نعم، اختر العربية أو الإنجليزية في البداية ويستمر المساعد بنفس اللغة."],["كيف يُحدد موعد دوري؟","كل مريض يحصل على 20 دقيقة حسب ترتيب الحجز بدءاً من بداية عيادة الطبيب."],["ماذا لو لم أستطع الحضور؟","رد على بريد التذكير ليُتاح الموعد لمريض آخر."],["هل المحادثة للحالات الطارئة؟","لا، في الطوارئ اتصل بـ 123 أو توجه لأقرب قسم طوارئ."]],
+  demo:[["b","مرحباً بك في مساعد حجز دار الفؤاد\nWelcome to the Dar Al Fouad booking assistant\n1) العربية  2) English"],["u","1"],["b","كيف يمكنني مساعدتك اليوم؟\n1) حجز موعد\n2) حالة طارئة"],["u","1"],["b","اختر التخصص:\n1) الجلدية  2) القلب\n3) العظام  4) الأطفال …"],["u","4"],["b","اختر الطبيب:\n1) Dr. Mahmoud Adel from 10:00 AM to 12:00 PM"],["u","1"],["b","✅ تم تأكيد الحجز وسيصلك بريد التأكيد."]]}
+};
+
+let lang = "ar", quick = "all", shown = 9;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const t = k => T[lang][k];
+const specAr = k => (SPECS.find(s=>s.k===k)||{}).ar||k;
+const brAr = k => (BRANCHES.find(b=>b.k===k)||{}).ar||k;
+const lbl = (k,type) => lang==="ar" ? (type==="s"?specAr(k):brAr(k)) : k;
+
+// Cairo time
+function cairoNow(){
+  const p = new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Cairo",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+  const g = k => (p.find(x=>x.type===k)||{}).value;
+  return {day:g("weekday"), mins:(+g("hour")%24)*60 + +g("minute")};
+}
+const toMin = s => {const m=/(\d+):(\d+)\s*(AM|PM)/i.exec(s);let h=+m[1]%12;if(m[3].toUpperCase()==="PM")h+=12;return h*60+ +m[2];};
+const dayName = k => {const d=DAYS.find(x=>x.k===k);return d?(lang==="ar"?d.ar:d.en):k;};
+function status(doc){
+  const n = cairoNow(), days = doc.d.split(",").map(s=>s.trim());
+  if(days.includes(n.day)){
+    const f=toMin(doc.f), to=toMin(doc.t);
+    if(n.mins>=f && n.mins<to) return {cls:"live",txt:t("openNow"),today:true};
+    if(n.mins<f) return {cls:"open",txt:t("openToday"),today:true};
+  }
+  const order=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], i=order.indexOf(n.day);
+  for(let k=1;k<=7;k++){const d=order[(i+k)%7]; if(days.includes(d)) return {cls:"next",txt:t("nextOn")(dayName(d)),today:false};}
+  return {cls:"next",txt:"",today:false};
+}
+
+// finder selects
+function fillSelects(){
+  const keep = {b:$("#fBranch").value, s:$("#fSpec").value, d:$("#fDay").value};
+  $("#fBranch").innerHTML = `<option value="">${t("anyB")}</option>` + BRANCHES.map(b=>`<option value="${b.k}">${lbl(b.k,"b")}</option>`).join("");
+  $("#fSpec").innerHTML = `<option value="">${t("anyS")}</option>` + SPECS.map(s=>`<option value="${s.k}">${lbl(s.k,"s")}</option>`).join("");
+  $("#fDay").innerHTML = `<option value="">${t("anyD")}</option>` + DAYS.map(d=>`<option value="${d.k}">${lang==="ar"?d.ar:d.en}</option>`).join("");
+  $("#fBranch").value=keep.b; $("#fSpec").value=keep.s; $("#fDay").value=keep.d;
+}
+function renderSpecs(){
+  const cur=$("#fSpec").value;
+  $("#specs").innerHTML = SPECS.map(s=>{const n=DOCS.filter(d=>d.s===s.k).length;
+    return `<div class="spec ${cur===s.k?"on":""}" data-s="${s.k}"><div class="ic">${s.ic}</div><b>${lbl(s.k,"s")}</b><small>${n} ${t("tDr")}</small></div>`}).join("");
+  $$(".spec").forEach(el=>el.onclick=()=>{ $("#fSpec").value = $("#fSpec").value===el.dataset.s?"":el.dataset.s; shown=9; renderSpecs(); renderDocs(); $("#doctors").scrollIntoView({behavior:"smooth"}); });
+}
+function filtered(){
+  const b=$("#fBranch").value, s=$("#fSpec").value, d=$("#fDay").value, q=$("#fName").value.trim().toLowerCase().replace(/^dr\.?\s*/,"");
+  return DOCS.filter(x=>(!b||x.b===b)&&(!s||x.s===s)&&(!d||x.d.includes(d))&&(!q||x.n.toLowerCase().includes(q))&&(quick!=="today"||status(x).today))
+    .sort((a,c)=>(status(c).today-status(a).today));
+}
+function initials(n){return n.replace(/^Dr\.\s*/,"").split(" ").map(w=>w[0]).join("").slice(0,2);}
+function renderDocs(){
+  const list=filtered();
+  $("#resTxt").textContent = t("results")(list.length);
+  if(!list.length){$("#docs").innerHTML=`<div class="empty">${t("none")}</div>`;$("#moreBtn").style.display="none";return;}
+  $("#docs").innerHTML = list.slice(0,shown).map((x,i)=>{const st=status(x), c=COLORS[SPECS.findIndex(s=>s.k===x.s)%COLORS.length];
+    const days=x.d.split(",").map(s=>dayName(s.trim())).join(lang==="ar"?"، ":", ");
+    return `<div class="doc" style="animation-delay:${(i%9)*40}ms">
+      <div class="dtop"><div class="ava" style="background:${c}">${initials(x.n)}</div><div><b><bdi dir="ltr">${x.n}</bdi></b><small>${lbl(x.s,"s")} · ${lbl(x.b,"b")}</small></div></div>
+      ${st.txt?`<span class="badge ${st.cls}">${st.cls==="live"?"●":"🗓"} ${st.txt}</span>`:""}
+      <div class="meta"><span>📅 ${days}</span><span>🕑 <bdi dir="ltr">${x.f} – ${x.t}</bdi></span></div>
+      <button class="btn" data-book="${DOCS.indexOf(x)}">${t("book")}</button></div>`}).join("");
+  $("#moreBtn").style.display = list.length>shown?"":"none";
+  $$("[data-book]").forEach(b=>b.onclick=()=>{const x=DOCS[+b.dataset.book]; openChat(t("hint")(x.n,lbl(x.b,"b"),lbl(x.s,"s")));});
+}
+function renderFaq(){
+  $("#faqList").innerHTML = t("faq").map(([q,a])=>`<div class="q"><button>${q}<span>+</span></button><div class="a">${a}</div></div>`).join("");
+  $$(".q button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
+}
+function renderTop(){
+  const n=cairoNow();
+  const open=DOCS.filter(d=>d.d.includes(n.day)).length;
+  animateCount($("#openCount"),open);
+  const dd=new Date().toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long"});
+  $("#todayTxt").textContent = n.day==="Fri" ? t("closedFri") : `${t("today")}: ${dd}`;
+  $("#fbList").innerHTML = BRANCHES.map(b=>lbl(b.k,"b")).join("<br>");
+}
+function animateCount(el,to){let v=0;const step=()=>{v=Math.min(to,v+Math.max(1,Math.ceil(to/20)));el.textContent=v;if(v<to)requestAnimationFrame(step)};step();}
+
+// language
+function applyLang(){
+  document.documentElement.lang=lang; document.documentElement.dir = lang==="ar"?"rtl":"ltr";
+  $$("[data-i]").forEach(el=>{const v=T[lang][el.dataset.i]; if(typeof v==="string") el.textContent=v;});
+  $$("[data-ph]").forEach(el=>el.placeholder=T[lang][el.dataset.ph]);
+  $("#langBtn").textContent = lang==="ar"?"English":"العربية";
+  fillSelects(); renderSpecs(); renderDocs(); renderFaq(); renderTop(); runDemo();
+}
+$("#langBtn").onclick=()=>{lang = lang==="en"?"ar":"en"; try{localStorage.setItem("daf_lang",lang)}catch(e){} applyLang();};
+
+// chat demo animation
+let demoTimer=null, demoRun=0;
+function runDemo(){
+  const run=++demoRun, body=$("#demoBody"), script=t("demo"); body.innerHTML=""; clearTimeout(demoTimer);
+  let i=0;
+  const next=()=>{ if(run!==demoRun) return;
+    if(i>=script.length){demoTimer=setTimeout(()=>{if(run===demoRun){body.innerHTML="";i=0;next();}},3500);return;}
+    const [who,txt]=script[i++];
+    if(who==="b"){const ty=document.createElement("div");ty.className="typing";ty.innerHTML="<i></i><i></i><i></i>";body.appendChild(ty);body.scrollTop=body.scrollHeight;
+      demoTimer=setTimeout(()=>{if(run!==demoRun)return;ty.remove();add(who,txt);demoTimer=setTimeout(next,700);},900);}
+    else{demoTimer=setTimeout(()=>{add(who,txt);demoTimer=setTimeout(next,500);},600);}
+  };
+  const add=(who,txt)=>{const m=document.createElement("div");m.className="m "+who;m.textContent=txt;body.appendChild(m);
+    while(body.scrollHeight>body.clientHeight && body.children.length>1) body.removeChild(body.firstChild);};
+  next();
+}
+
+// open the official Zapier pop-up by clicking its own launcher button
+function findLauncher(){
+  const host=document.querySelector('zapier-interfaces-chatbot-embed'); if(!host) return null;
+  const roots=[host, host.shadowRoot].filter(Boolean);
+  for(const r of roots){ const b=r.querySelector('button, [role=button]'); if(b) return b;
+    for(const el of r.querySelectorAll('*')){ if(el.shadowRoot){const bb=el.shadowRoot.querySelector('button, [role=button]'); if(bb) return bb;} } }
+  return null;
+}
+function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),6000);}
+function openChat(hint){
+  const b=findLauncher();
+  if(b){ b.click(); if(hint) toast(hint); }
+  else toast(lang==="ar" ? "المحادثة لم تُحمّل بعد. استخدم زر المحادثة في أسفل الصفحة." : "The chat is still loading. Use the chat button at the bottom of the page.");
+}
+document.addEventListener("click",e=>{const o=e.target.closest("[data-open]"); if(o){e.preventDefault();openChat();}});
+
+// finder events
+$("#fGo").onclick=()=>{shown=9;renderSpecs();renderDocs();$("#doctors").scrollIntoView({behavior:"smooth"});};
+["#fBranch","#fSpec","#fDay"].forEach(s=>$(s).onchange=()=>{shown=9;renderSpecs();renderDocs();});
+$("#fName").oninput=()=>{shown=9;renderDocs();};
+$$(".tbtn").forEach(b=>b.onclick=()=>{$$(".tbtn").forEach(x=>x.classList.remove("on"));b.classList.add("on");quick=b.dataset.q;shown=9;renderDocs();});
+$("#moreBtn").onclick=()=>{shown+=9;renderDocs();};
+
+// nav shadow + reveal
+window.addEventListener("scroll",()=>$("#nav").classList.toggle("scrolled",scrollY>10));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+$$(".rv").forEach(el=>io.observe(el));
+
+// start
+try{ const s=localStorage.getItem("daf_lang"); if(s==="ar"||s==="en") lang=s; }catch(e){}
+$("#docCount").textContent=DOCS.length;
+applyLang();
+setInterval(()=>{renderDocs();renderTop();},60000);
+</script>
+</body>
+</html>
